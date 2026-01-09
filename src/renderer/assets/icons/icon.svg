@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="mainGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00f5ff"/>
+      <stop offset="50%" stop-color="#8b5cf6"/>
+      <stop offset="100%" stop-color="#b400ff"/>
+    </linearGradient>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="8" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <!-- Background -->
+  <circle cx="128" cy="128" r="120" fill="#0a0a0f"/>
+  <!-- Outer ring -->
+  <circle cx="128" cy="128" r="100" fill="none" stroke="url(#mainGradient)" stroke-width="8" filter="url(#glow)"/>
+  <!-- Inner orbital rings -->
+  <ellipse cx="128" cy="128" rx="60" ry="25" fill="none" stroke="url(#mainGradient)" stroke-width="3" transform="rotate(-30 128 128)" opacity="0.6"/>
+  <ellipse cx="128" cy="128" rx="60" ry="25" fill="none" stroke="url(#mainGradient)" stroke-width="3" transform="rotate(30 128 128)" opacity="0.6"/>
+  <ellipse cx="128" cy="128" rx="60" ry="25" fill="none" stroke="url(#mainGradient)" stroke-width="3" transform="rotate(90 128 128)" opacity="0.6"/>
+  <!-- Center core -->
+  <circle cx="128" cy="128" r="30" fill="url(#mainGradient)" filter="url(#glow)"/>
+  <!-- Highlight -->
+  <circle cx="118" cy="118" r="8" fill="white" opacity="0.4"/>
+</svg>

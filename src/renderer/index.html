@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https: blob:; connect-src https://generativelanguage.googleapis.com https://*;">
+    <title>Nova Browser</title>
+    <link rel="stylesheet" href="styles/main.css">
+</head>
+
+<body>
+    <!-- Welcome/Onboarding Screen -->
+    <div class="onboarding-overlay" id="onboardingOverlay">
+        <div class="onboarding-container">
+            <div class="onboarding-slide active" data-slide="0">
+                <div class="onboarding-icon">
+                    <svg viewBox="0 0 48 48" fill="none">
+                        <circle cx="24" cy="24" r="20" stroke="#1c1917" stroke-width="3" />
+                        <circle cx="24" cy="24" r="8" fill="#1c1917" />
+                    </svg>
+                </div>
+                <h1>Welcome to Nova</h1>
+                <p>The AI-powered browser that works for you. Browse smarter, not harder.</p>
+            </div>
+            <div class="onboarding-slide" data-slide="1">
+                <div class="onboarding-icon">✨</div>
+                <h1>AI-Powered Search</h1>
+                <p>Ask questions in plain English. Nova uses Gemini AI to find answers instantly.</p>
+            </div>
+            <div class="onboarding-slide" data-slide="2">
+                <div class="onboarding-icon">🤖</div>
+                <h1>Autonomous Agent</h1>
+                <p>Let Nova browse for you. It can navigate, summarize pages, and complete tasks autonomously.</p>
+            </div>
+            <div class="onboarding-slide" data-slide="3">
+                <div class="onboarding-icon">🔐</div>
+                <h1>Built-in Password Manager</h1>
+                <p>Your passwords are encrypted and stored locally. Generate strong passwords with one click.</p>
+            </div>
+            <div class="onboarding-slide" data-slide="4">
+                <div class="onboarding-icon">🛠️</div>
+                <h1>Powerful Tools</h1>
+                <p>Screenshot, split-screen, picture-in-picture, reading mode, and more—all built in.</p>
+            </div>
+            <div class="onboarding-slide" data-slide="5">
+                <div class="onboarding-icon">🔑</div>
+                <h1>Set Up AI</h1>
+                <p>Enter your Gemini API key to unlock AI features.</p>
+                <input type="password" class="onboarding-input" id="onboardingApiKey"
+                    placeholder="Paste your Gemini API key...">
+                <a href="https://aistudio.google.com/app/apikey" target="_blank" class="onboarding-link">Get API Key
+                    from Google AI Studio →</a>
+            </div>
+            <div class="onboarding-dots">
+                <span class="dot active" data-slide="0"></span>
+                <span class="dot" data-slide="1"></span>
+                <span class="dot" data-slide="2"></span>
+                <span class="dot" data-slide="3"></span>
+                <span class="dot" data-slide="4"></span>
+                <span class="dot" data-slide="5"></span>
+            </div>
+            <div class="onboarding-buttons">
+                <button class="btn-secondary" id="onboardingSkip">Skip</button>
+                <button class="btn-primary" id="onboardingNext">Next</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Combined Title Bar + Tab Bar -->
+    <div class="unified-bar" id="unifiedBar">
+        <!-- Logo on left -->
+        <div class="app-logo">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                <circle cx="12" cy="12" r="10" stroke="#1c1917" stroke-width="2" />
+                <circle cx="12" cy="12" r="4" fill="#1c1917" />
+            </svg>
+            <span class="app-name">Nova</span>
+        </div>
+
+        <!-- Tabs in center -->
+        <div class="tabs-area">
+            <div class="tabs-container" id="tabsContainer">
+                <!-- Tabs will be dynamically inserted here -->
+            </div>
+            <button class="new-tab-btn" id="newTabBtn" title="New Tab (Ctrl+T)">
+                <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                    <path d="M7 1V13M1 7H13" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                </svg>
+            </button>
+        </div>
+
+        <!-- Window Controls on right -->
+        <div class="window-controls">
+            <button class="window-btn minimize" id="minimizeBtn" title="Minimize">
+                <svg width="8" height="2" viewBox="0 0 8 2">
+                    <rect width="8" height="2" fill="currentColor" />
+                </svg>
+            </button>
+            <button class="window-btn maximize" id="maximizeBtn" title="Maximize">
+                <svg width="8" height="8" viewBox="0 0 8 8">
+                    <rect x="0.5" y="0.5" width="7" height="7" stroke="currentColor" fill="none" />
+                </svg>
+            </button>
+            <button class="window-btn close" id="closeBtn" title="Close">
+                <svg width="8" height="8" viewBox="0 0 8 8">
+                    <path d="M0 0L8 8M8 0L0 8" stroke="currentColor" stroke-width="1.5" />
+                </svg>
+            </button>
+        </div>
+    </div>
+
+    <!-- Navigation Bar -->
+    <div class="nav-bar" id="navBar">
+        <div class="nav-controls">
+            <button class="nav-btn" id="backBtn" title="Back" disabled>
+                <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+                    <path d="M11 4L6 9L11 14" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round" />
+                </svg>
+            </button>
+            <button class="nav-btn" id="forwardBtn" title="Forward" disabled>
+                <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+                    <path d="M7 4L12 9L7 14" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round" />
+                </svg>
+            </button>
+            <button class="nav-btn" id="refreshBtn" title="Refresh">
+                <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+                    <path d="M15 9A6 6 0 1 1 9 3" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                    <path d="M9 1V4H12" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round" />
+                </svg>
+            </button>
+            <button class="nav-btn" id="homeBtn" title="Home">
+                <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+                    <path d="M3 9L9 3L15 9" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round" />
+                    <path d="M5 8V15H13V8" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round" />
+                </svg>
+            </button>
+        </div>
+
+        <div class="url-bar-container">
+            <div class="security-indicator" id="securityIndicator" title="Connection Security">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                    <path d="M8 1L3 3.5V7C3 10.5 5 13.5 8 14.5C11 13.5 13 10.5 13 7V3.5L8 1Z" stroke="currentColor"
+                        stroke-width="1.5" fill="none" />
+                </svg>
+            </div>
+            <input type="text" class="url-bar" id="urlBar" placeholder="Search with AI or enter URL" autocomplete="off"
+                spellcheck="false">
+            <button class="url-action-btn" id="bookmarkBtn" title="Bookmark this page">
+                <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+                    <path d="M9 2L10.5 6.5L15 7L11.5 10.5L12.5 15L9 12.5L5.5 15L6.5 10.5L3 7L7.5 6.5L9 2Z"
+                        stroke="currentColor" stroke-width="1.5" fill="none" />
+                </svg>
+            </button>
+        </div>
+
+        <div class="nav-actions">
+            <button class="nav-btn" id="toolsBtn" title="Browser Tools">
+                <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+                    <rect x="2" y="2" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.5" />
+                    <rect x="11" y="2" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.5" />
+                    <rect x="2" y="11" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.5" />
+                    <rect x="11" y="11" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.5" />
+                </svg>
+            </button>
+            <button class="nav-btn" id="splitScreenBtn" title="Split Screen">
+                <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+                    <rect x="2" y="2" width="14" height="14" rx="2" stroke="currentColor" stroke-width="1.5" />
+                    <line x1="9" y1="2" x2="9" y2="16" stroke="currentColor" stroke-width="1.5" />
+                </svg>
+            </button>
+            <button class="nav-btn" id="sidebarToggle" title="Toggle Sidebar">
+                <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+                    <rect x="2" y="2" width="14" height="14" rx="3" stroke="currentColor" stroke-width="1.5" />
+                    <line x1="7" y1="2" x2="7" y2="16" stroke="currentColor" stroke-width="1.5" />
+                </svg>
+            </button>
+            <button class="agent-toggle" id="agentToggle" title="AI Agent">
+                <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+                    <circle cx="9" cy="6" r="3" stroke="currentColor" stroke-width="1.5" />
+                    <path d="M3 17C3 13.5 5.5 11 9 11C12.5 11 15 13.5 15 17" stroke="currentColor" stroke-width="1.5"
+                        stroke-linecap="round" />
+                    <path d="M14 4L16 2M4 4L2 2M9 1V3" stroke="currentColor" stroke-width="1.5"
+                        stroke-linecap="round" />
+                </svg>
+                <span>Agent</span>
+            </button>
+            <button class="nav-btn" id="passwordBtn" title="Password Manager">
+                <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+                    <rect x="3" y="7" width="12" height="9" rx="2" stroke="currentColor" stroke-width="1.5" />
+                    <path d="M6 7V5C6 3.34 7.34 2 9 2C10.66 2 12 3.34 12 5V7" stroke="currentColor"
+                        stroke-width="1.5" />
+                    <circle cx="9" cy="11.5" r="1.5" fill="currentColor" />
+                </svg>
+            </button>
+            <button class="nav-btn" id="downloadsBtn" title="Downloads">
+                <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+                    <path d="M9 2V11M9 11L5.5 7.5M9 11L12.5 7.5" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round" />
+                    <path d="M2 13V14.5C2 15.3 2.7 16 3.5 16H14.5C15.3 16 16 15.3 16 14.5V13" stroke="currentColor"
+                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+            </button>
+            <button class="nav-btn menu-btn" id="menuBtn" title="Menu">
+                <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+                    <circle cx="9" cy="3.5" r="1.5" fill="currentColor" />
+                    <circle cx="9" cy="9" r="1.5" fill="currentColor" />
+                    <circle cx="9" cy="14.5" r="1.5" fill="currentColor" />
+                </svg>
+            </button>
+        </div>
+    </div>
+
+    <!-- Loading Bar -->
+    <div class="loading-bar" id="loadingBar">
+        <div class="loading-progress" id="loadingProgress"></div>
+    </div>
+
+    <!-- Main Content Area -->
+    <div class="main-content">
+        <!-- Sidebar -->
+        <div class="sidebar" id="sidebar">
+            <div class="sidebar-section">
+                <div class="sidebar-header">
+                    <span>Bookmarks</span>
+                    <button class="sidebar-action" id="addBookmarkBtn" title="Add Bookmark">+</button>
+                </div>
+                <div class="sidebar-content" id="bookmarksList"></div>
+            </div>
+            <div class="sidebar-section">
+                <div class="sidebar-header">
+                    <span>History</span>
+                    <button class="sidebar-action" id="clearHistoryBtn" title="Clear History">×</button>
+                </div>
+                <div class="sidebar-content" id="historyList"></div>
+            </div>
+        </div>
+
+        <!-- WebView Container -->
+        <div class="webview-wrapper" id="webviewWrapper">
+            <div class="webview-container" id="webviewContainer"></div>
+            <div class="webview-container split-view" id="splitWebviewContainer" style="display: none;"></div>
+        </div>
+
+        <!-- AI Agent Panel (Perplexity/Atlas Style) -->
+        <div class="agent-panel" id="agentPanel">
+            <div class="agent-header">
+                <div class="agent-header-left">
+                    <div class="agent-logo">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                            <circle cx="12" cy="12" r="10" stroke="url(#agentGrad)" stroke-width="2" />
+                            <circle cx="12" cy="12" r="4" fill="url(#agentGrad)" />
+                            <defs>
+                                <linearGradient id="agentGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" style="stop-color:#ec4899" />
+                                    <stop offset="100%" style="stop-color:#8b5cf6" />
+                                </linearGradient>
+                            </defs>
+                        </svg>
+                    </div>
+                    <div class="agent-header-info">
+                        <h3>Nova Agent</h3>
+                        <span class="agent-model-badge">Gemini 3 Flash + Web</span>
+                    </div>
+                </div>
+                <div class="agent-header-right">
+                    <button class="agent-header-btn" id="agentNewChat" title="New Chat">
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                            <path d="M8 2V14M2 8H14" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                        </svg>
+                    </button>
+                    <button class="agent-header-btn agent-close" id="agentClose" title="Close">
+                        <svg width="14" height="14" viewBox="0 0 14 14">
+                            <path d="M2 2L12 12M12 2L2 12" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <div class="agent-content" id="agentContent">
+                <!-- Messages Container -->
+                <div class="agent-messages" id="agentMessages">
+                    <!-- Welcome Message -->
+                    <div class="agent-welcome">
+                        <div class="agent-welcome-icon">
+                            <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+                                <circle cx="24" cy="24" r="20" stroke="url(#welcomeGrad)" stroke-width="3" />
+                                <circle cx="24" cy="24" r="8" fill="url(#welcomeGrad)" />
+                                <defs>
+                                    <linearGradient id="welcomeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" style="stop-color:#ec4899" />
+                                        <stop offset="100%" style="stop-color:#8b5cf6" />
+                                    </linearGradient>
+                                </defs>
+                            </svg>
+                        </div>
+                        <h2>What can I help you with?</h2>
+                        <p>I can search the web, analyze pages, and help you with research.</p>
+                        <div class="agent-suggestions" id="agentSuggestions">
+                            <button class="agent-suggestion" data-query="What's the latest news today?">📰 Latest
+                                news</button>
+                            <button class="agent-suggestion" data-query="Summarize this page">📄 Summarize page</button>
+                            <button class="agent-suggestion" data-query="Compare iPhone 16 vs Samsung S24">📱 Compare
+                                products</button>
+                            <button class="agent-suggestion" data-query="Explain quantum computing">🧠 Explain a
+                                topic</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Input Area -->
+            <div class="agent-input-area">
+                <div class="agent-input-container">
+                    <div class="agent-input-wrapper">
+                        <button class="agent-attach-btn" id="agentAttachBtn" title="Attach current page">
+                            <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+                                <path
+                                    d="M15 9.5V14.5C15 15.9 13.9 17 12.5 17H5.5C4.1 17 3 15.9 3 14.5V3.5C3 2.1 4.1 1 5.5 1H10.5"
+                                    stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+                                <path d="M12 1V5C12 5.6 12.4 6 13 6H17" stroke="currentColor" stroke-width="1.5"
+                                    stroke-linecap="round" stroke-linejoin="round" />
+                                <path d="M12 1L17 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+                            </svg>
+                        </button>
+                        <textarea class="agent-input" id="agentInput" placeholder="Ask anything..." rows="1"></textarea>
+                        <button class="agent-send-btn" id="agentSendBtn" title="Send (Enter)">
+                            <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+                                <path d="M16 2L8 10M16 2L11 16L8 10M16 2L2 7L8 10" stroke="currentColor"
+                                    stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+                        </button>
+                    </div>
+                    <div class="agent-input-hints">
+                        <span class="agent-hint"><kbd>Enter</kbd> to send</span>
+                        <span class="agent-hint"><kbd>Shift+Enter</kbd> for new line</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tools Panel -->
+    <div class="tools-panel" id="toolsPanel">
+        <div class="tools-header">
+            <h3>🛠️ Browser Tools</h3>
+            <button class="close-panel-btn" id="closeToolsBtn">×</button>
+        </div>
+        <div class="tools-grid">
+            <button class="tool-item" data-tool="screenshot">
+                <span class="tool-icon">📸</span>
+                <span class="tool-label">Screenshot</span>
+            </button>
+            <button class="tool-item" data-tool="pip">
+                <span class="tool-icon">🎬</span>
+                <span class="tool-label">Picture in Picture</span>
+            </button>
+            <button class="tool-item" data-tool="reading">
+                <span class="tool-icon">📖</span>
+                <span class="tool-label">Reading Mode</span>
+            </button>
+            <button class="tool-item" data-tool="translate">
+                <span class="tool-icon">🌍</span>
+                <span class="tool-label">Translate Page</span>
+            </button>
+            <button class="tool-item" data-tool="qrcode">
+                <span class="tool-icon">📱</span>
+                <span class="tool-label">QR Code</span>
+            </button>
+            <button class="tool-item" data-tool="print">
+                <span class="tool-icon">🖨️</span>
+                <span class="tool-label">Print Page</span>
+            </button>
+            <button class="tool-item" data-tool="source">
+                <span class="tool-icon">💻</span>
+                <span class="tool-label">View Source</span>
+            </button>
+            <button class="tool-item" data-tool="fullscreen">
+                <span class="tool-icon">⛶</span>
+                <span class="tool-label">Fullscreen</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Password Manager Panel -->
+    <div class="password-panel" id="passwordPanel">
+        <div class="password-header">
+            <h3>🔐 Password Manager</h3>
+            <button class="close-panel-btn" id="closePasswordBtn">×</button>
+        </div>
+        <div class="password-actions">
+            <button class="btn-primary" id="addPasswordBtn">+ Add Password</button>
+            <button class="btn-secondary" id="generatePasswordBtn">Generate</button>
+        </div>
+        <div class="password-search">
+            <input type="text" id="passwordSearch" placeholder="Search passwords...">
+        </div>
+        <div class="password-list" id="passwordList"></div>
+    </div>
+
+    <!-- Add Password Modal -->
+    <div class="modal-overlay" id="addPasswordModal" style="display: none;">
+        <div class="modal-content">
+            <h2>Add Password</h2>
+            <div class="form-group">
+                <label>Website</label>
+                <input type="text" id="passwordWebsite" placeholder="example.com">
+            </div>
+            <div class="form-group">
+                <label>Username / Email</label>
+                <input type="text" id="passwordUsername" placeholder="your@email.com">
+            </div>
+            <div class="form-group">
+                <label>Password</label>
+                <div class="password-input-wrapper">
+                    <input type="password" id="passwordValue" placeholder="Enter password">
+                    <button class="password-toggle" id="togglePasswordVisibility">👁️</button>
+                    <button class="password-generate" id="generateModalPassword">🎲</button>
+                </div>
+            </div>
+            <div class="modal-buttons">
+                <button class="btn-secondary" id="cancelAddPassword">Cancel</button>
+                <button class="btn-primary" id="savePassword">Save</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Downloads Panel -->
+    <div class="downloads-panel" id="downloadsPanel">
+        <div class="downloads-header">
+            <span>Downloads</span>
+            <button class="close-panel-btn" id="closeDownloadsBtn">×</button>
+        </div>
+        <div class="downloads-list" id="downloadsList"></div>
+    </div>
+
+    <!-- Context Menu -->
+    <div class="context-menu" id="contextMenu">
+        <div class="context-menu-item" data-action="new-tab">New Tab</div>
+        <div class="context-menu-item" data-action="reload">Reload</div>
+        <div class="context-menu-divider"></div>
+        <div class="context-menu-item" data-action="screenshot">📸 Screenshot</div>
+        <div class="context-menu-item" data-action="ai-summarize">✨ AI Summarize</div>
+        <div class="context-menu-divider"></div>
+        <div class="context-menu-item" data-action="bookmark">Bookmark</div>
+        <div class="context-menu-item" data-action="devtools">Developer Tools</div>
+    </div>
+
+    <!-- Menu Dropdown -->
+    <div class="menu-dropdown" id="menuDropdown">
+        <div class="menu-item" data-action="new-tab">
+            <span class="menu-icon">📄</span>
+            <span>New Tab</span>
+            <span class="menu-shortcut">Ctrl+T</span>
+        </div>
+        <div class="menu-divider"></div>
+        <div class="menu-item" data-action="split-screen">
+            <span class="menu-icon">⬜</span>
+            <span>Split Screen</span>
+        </div>
+        <div class="menu-item" data-action="tools">
+            <span class="menu-icon">🛠️</span>
+            <span>Browser Tools</span>
+        </div>
+        <div class="menu-item" data-action="passwords">
+            <span class="menu-icon">🔐</span>
+            <span>Passwords</span>
+        </div>
+        <div class="menu-divider"></div>
+        <div class="menu-item" data-action="bookmarks">
+            <span class="menu-icon">⭐</span>
+            <span>Bookmarks</span>
+        </div>
+        <div class="menu-item" data-action="history">
+            <span class="menu-icon">🕐</span>
+            <span>History</span>
+        </div>
+        <div class="menu-item" data-action="downloads">
+            <span class="menu-icon">⬇️</span>
+            <span>Downloads</span>
+        </div>
+        <div class="menu-divider"></div>
+        <div class="menu-item" data-action="find">
+            <span class="menu-icon">🔎</span>
+            <span>Find in Page</span>
+            <span class="menu-shortcut">Ctrl+F</span>
+        </div>
+        <div class="menu-item" data-action="devtools">
+            <span class="menu-icon">🛠️</span>
+            <span>Developer Tools</span>
+            <span class="menu-shortcut">F12</span>
+        </div>
+    </div>
+
+    <!-- Find Bar -->
+    <div class="find-bar" id="findBar">
+        <input type="text" id="findInput" placeholder="Find in page...">
+        <span class="find-count" id="findCount">0/0</span>
+        <button class="find-btn" id="findPrevBtn" title="Previous">
+            <svg width="12" height="12" viewBox="0 0 12 12">
+                <path d="M9 8L6 5L3 8" stroke="currentColor" stroke-width="2" fill="none" />
+            </svg>
+        </button>
+        <button class="find-btn" id="findNextBtn" title="Next">
+            <svg width="12" height="12" viewBox="0 0 12 12">
+                <path d="M3 4L6 7L9 4" stroke="currentColor" stroke-width="2" fill="none" />
+            </svg>
+        </button>
+        <button class="find-btn find-close" id="findCloseBtn" title="Close">
+            <svg width="12" height="12" viewBox="0 0 12 12">
+                <path d="M2 2L10 10M10 2L2 10" stroke="currentColor" stroke-width="2" />
+            </svg>
+        </button>
+    </div>
+
+    <!-- QR Code Modal -->
+    <div class="modal-overlay" id="qrModal" style="display: none;">
+        <div class="modal-content qr-modal">
+            <h2>Page QR Code</h2>
+            <div id="qrCodeContainer"></div>
+            <p id="qrCodeUrl"></p>
+            <button class="btn-primary" id="closeQrModal">Close</button>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div class="toast" id="screenshotToast">
+        <span>📸 Screenshot saved!</span>
+    </div>
+
+    <script src="js/browser.js"></script>
+</body>
+
+</html>
